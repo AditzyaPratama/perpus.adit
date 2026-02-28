@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>PERPUSTAKAAN MINI ADIT</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f0f2f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 25px;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            font-size: 32px;
+            margin-bottom: 25px;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+        
+        /* Bagian Kiri - Transaksi Peminjaman */
+        .transaksi-section {
+            background-color: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .transaksi-section h2 {
+            color: #2c3e50;
+            font-size: 22px;
+            margin-bottom: 20px;
+            background-color: #3498db;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #34495e;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+        
+        .form-group input[type="date"] {
+            font-family: inherit;
+        }
+        
+        .small-input {
+            width: 80px !important;
+        }
+        
+        .generate-btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background-color 0.3s;
+        }
+        
+        .generate-btn:hover {
+            background-color: #2980b9;
+        }
+        
+        /* Info Box */
+        .info-box {
+            background-color: #fff;
+            border: 2px solid #3498db;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+        
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        
+        .info-label {
+            font-weight: 600;
+            color: #34495e;
+        }
+        
+        .info-value {
+            color: #2c3e50;
+            font-weight: bold;
+        }
+        
+        .denda-value {
+            color: #e74c3c;
+            font-size: 18px;
+        }
+        
+        /* Bagian Kanan - Data Buku */
+        .buku-section {
+            background-color: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .buku-section h2 {
+            color: #2c3e50;
+            font-size: 22px;
+            margin-bottom: 20px;
+            background-color: #e67e22;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+        }
+        
+        .buku-form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .buku-input-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .buku-input-group label {
+            width: 100px;
+            font-weight: 600;
+            color: #34495e;
+        }
+        
+        .buku-input-group input {
+            flex: 1;
+            padding: 8px;
+            border: 2px solid #e0e0e0;
+            border-radius: 4px;
+        }
+        
+        .buku-actions {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .btn-add {
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .btn-delete {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .cover-placeholder {
+            border: 2px dashed #bdc3c7;
+            padding: 30px;
+            text-align: center;
+            border-radius: 8px;
+            background-color: #ecf0f1;
+            color: #7f8c8d;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+        
+        /* Buku Yang Dipinjam */
+        .buku-dipinjam {
+            margin-top: 25px;
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .buku-dipinjam h3 {
+            background-color: #34495e;
+            color: white;
+            padding: 10px 15px;
+            margin: 0;
+            font-size: 18px;
+        }
+        
+        .buku-dipinjam table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .buku-dipinjam th {
+            background-color: #ecf0f1;
+            padding: 12px;
+            text-align: left;
+            font-size: 14px;
+            color: #2c3e50;
+        }
+        
+        .buku-dipinjam td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        
+        .cover-thumb {
+            width: 40px;
+            height: 40px;
+            background-color: #bdc3c7;
+            border-radius: 4px;
+            display: inline-block;
+        }
+        
+        /* Tabel Data Peminjaman */
+        .data-peminjaman {
+            margin-top: 25px;
+            overflow-x: auto;
+        }
+        
+        .data-peminjaman h3 {
+            background-color: #9b59b6;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px 8px 0 0;
+            margin: 0;
+        }
+        
+        .data-peminjaman table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .data-peminjaman th {
+            background-color: #34495e;
+            color: white;
+            padding: 12px;
+            font-size: 14px;
+        }
+        
+        .data-peminjaman td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #ecf0f1;
+            text-align: center;
+        }
+        
+        .data-peminjaman tr:hover {
+            background-color: #f8f9fa;
+        }
+        
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+            justify-content: flex-end;
+        }
+        
+        .btn-symbol {
+            background-color: #f39c12;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .btn-bersih {
+            background-color: #95a5a6;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .btn-hapus {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .btn-keluar {
+            background-color: #2c3e50;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .btn-keluar:hover {
+            background-color: #1a252f;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 PERPUSTAKAAN MINI ADIT</h1>
+        
+        <!-- Bagian Atas: Transaksi dan Data Buku -->
+        <div class="main-content">
+            <!-- Kiri: Transaksi Peminjaman -->
+            <div class="transaksi-section">
+                <h2>📋 TRANSAKSI PEMINJAMAN</h2>
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Kode Pinjam</label>
+                        <input type="text" id="kodePinjam" placeholder="P001">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Tanggal Pinjam</label>
+                        <input type="date" id="tglPinjam">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Nama Anggota</label>
+                        <input type="text" id="namaAnggota" placeholder="Nama lengkap">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Jumlah Buku</label>
+                        <input type="number" id="jumlahBuku" class="small-input" value="1" min="1" max="2">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Tanggal Kembali</label>
+                        <input type="date" id="tglKembali">
+                    </div>
+                </div>
+                
+                <button class="generate-btn" onclick="generatePeminjaman()">🔧 Generate</button>
+                
+                <div class="info-box">
+                    <div class="info-row">
+                        <span class="info-label">Lama Peminjaman:</span>
+                        <span class="info-value" id="lamaPinjam">0 hari</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Denda (Rp):</span>
+                        <span class="info-value denda-value" id="dendaDisplay">Rp 0</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Kanan: Data Buku -->
+            <div class="buku-section">
+                <h2>📖 DATA BUKU</h2>
+                
+                <div class="buku-form">
+                    <div class="buku-input-group">
+                        <label>ISBN / BARCODE:</label>
+                        <input type="text" id="isbnBarcode" placeholder="T">
+                    </div>
+                    
+                    <div class="buku-input-group">
+                        <label>JUDUL BUKU:</label>
+                        <input type="text" id="judulBuku">
+                    </div>
+                    
+                    <div class="buku-input-group">
+                        <label>PENERBIT:</label>
+                        <input type="text" id="penerbit">
+                    </div>
+                    
+                    <div class="buku-input-group">
+                        <label>TAHUN TERBIT:</label>
+                        <input type="text" id="tahunTerbit">
+                    </div>
+                </div>
+                
+                <div class="buku-actions">
+                    <button class="btn-add" onclick="tambahBuku()">➕ ADD</button>
+                    <button class="btn-delete" onclick="hapusBuku()">🗑️ DELETE</button>
+                </div>
+                
+                <div class="cover-placeholder" id="coverPlaceholder" onclick="simulasiCover()">
+                    📷 PHOTO / COVER
+                    <br>
+                    <small>Klik untuk upload cover</small>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Buku Yang Dipinjam -->
+        <div class="buku-dipinjam">
+            <h3>📚 BUKU YANG DIPINJAM</h3>
+            <table id="bukuDipinjamTable">
+                <thead>
+                    <tr>
+                        <th>ISBN</th>
+                        <th>Judul</th>
+                        <th>Penerbit</th>
+                        <th>Tahun</th>
+                        <th>Cover</th>
+                    </tr>
+                </thead>
+                <tbody id="bukuDipinjamBody"></tbody>
+            </table>
+        </div>
+        
+        <!-- Data Peminjaman Buku -->
+        <div class="data-peminjaman">
+            <h3>📊 DATA PEMINJAMAN BUKU</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Kode</th>
+                        <th>Tgl Pinjam</th>
+                        <th>Nama</th>
+                        <th>ISBN1</th>
+                        <th>ISBN2</th>
+                        <th>Tgl Kembali</th>
+                        <th>Denda</th>
+                    </tr>
+                </thead>
+                <tbody id="peminjamanBody"></tbody>
+            </table>
+        </div>
+        
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <button class="btn-symbol" onclick="simbol()">🔣 SIMBOL</button>
+            <button class="btn-bersih" onclick="bersih()">🧹 BERSIH</button>
+            <button class="btn-hapus" onclick="hapusSemua()">🗑️ HAPUS</button>
+            <button class="btn-keluar" onclick="keluar()">🚪 KELUAR</button>
+        </div>
+    </div>
+
+    <script>
+        // Array untuk menyimpan data
+        let dataBuku = [];
+        let dataPeminjaman = [];
+        let bukuDipinjam = [];
+        
+        const DENDA_PER_HARI = 5000;
+        const BATAS_HARI = 14;
+        
+        // Fungsi untuk generate peminjaman
+        function generatePeminjaman() {
+            const kode = document.getElementById('kodePinjam').value;
+            const tglPinjam = document.getElementById('tglPinjam').value;
+            const nama = document.getElementById('namaAnggota').value;
+            const jumlahBuku = parseInt(document.getElementById('jumlahBuku').value);
+            const tglKembali = document.getElementById('tglKembali').value;
+            
+            if (!kode || !tglPinjam || !nama || !tglKembali) {
+                alert('Semua field harus diisi!');
+                return;
+            }
+            
+            if (jumlahBuku > 2) {
+                alert('Maksimal 2 buku!');
+                return;
+            }
+            
+            // Hitung lama dan denda
+            const pinjam = new Date(tglPinjam);
+            const kembali = new Date(tglKembali);
+            
+            if (kembali < pinjam) {
+                alert('Tanggal kembali tidak valid!');
+                return;
+            }
+            
+            const lama = Math.ceil((kembali - pinjam) / (1000 * 60 * 60 * 24));
+            document.getElementById('lamaPinjam').textContent = lama + ' hari';
+            
+            let denda = 0;
+            if (lama > BATAS_HARI) {
+                denda = (lama - BATAS_HARI) * DENDA_PER_HARI;
+            }
+            document.getElementById('dendaDisplay').textContent = `Rp ${denda.toLocaleString()}`;
+            
+            // Ambil buku yang akan dipinjam dari dataBuku
+            if (dataBuku.length > 0) {
+                bukuDipinjam = [];
+                for (let i = 0; i < Math.min(jumlahBuku, dataBuku.length); i++) {
+                    bukuDipinjam.push({...dataBuku[i]});
+                }
+                tampilkanBukuDipinjam();
+            }
+            
+            // Siapkan ISBN1 dan ISBN2
+            let isbn1 = bukuDipinjam.length > 0 ? bukuDipinjam[0].isbn : '';
+            let isbn2 = bukuDipinjam.length > 1 ? bukuDipinjam[1].isbn : '';
+            
+            // Simpan data peminjaman
+            dataPeminjaman.push({
+                kode: kode,
+                tglPinjam: tglPinjam,
+                nama: nama,
+                isbn1: isbn1,
+                isbn2: isbn2,
+                tglKembali: tglKembali,
+                denda: denda
+            });
+            
+            tampilkanPeminjaman();
+        }
+        
+        // Fungsi tambah buku ke data buku
+        function tambahBuku() {
+            const isbn = document.getElementById('isbnBarcode').value;
+            const judul = document.getElementById('judulBuku').value;
+            const penerbit = document.getElementById('penerbit').value;
+            const tahun = document.getElementById('tahunTerbit').value;
+            
+            if (!isbn || !judul || !penerbit || !tahun) {
+                alert('Semua field buku harus diisi!');
+                return;
+            }
+            
+            dataBuku.push({
+                isbn: isbn,
+                judul: judul,
+                penerbit: penerbit,
+                tahun: tahun
+            });
+            
+            // Reset form buku
+            document.getElementById('isbnBarcode').value = '';
+            document.getElementById('judulBuku').value = '';
+            document.getElementById('penerbit').value = '';
+            document.getElementById('tahunTerbit').value = '';
+            
+            alert('Buku berhasil ditambahkan!');
+        }
+        
+        // Fungsi hapus buku terakhir
+        function hapusBuku() {
+            if (dataBuku.length > 0) {
+                dataBuku.pop();
+                alert('Buku terakhir dihapus!');
+            } else {
+                alert('Tidak ada buku untuk dihapus!');
+            }
+        }
+        
+        // Fungsi tampilkan buku yang dipinjam
+        function tampilkanBukuDipinjam() {
+            const tbody = document.getElementById('bukuDipinjamBody');
+            tbody.innerHTML = '';
+            
+            bukuDipinjam.forEach(buku => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${buku.isbn}</td>
+                        <td>${buku.judul}</td>
+                        <td>${buku.penerbit}</td>
+                        <td>${buku.tahun}</td>
+                        <td><div class="cover-thumb"></div></td>
+                    </tr>
+                `;
+            });
+        }
+        
+        // Fungsi tampilkan data peminjaman
+        function tampilkanPeminjaman() {
+            const tbody = document.getElementById('peminjamanBody');
+            tbody.innerHTML = '';
+            
+            dataPeminjaman.forEach(p => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${p.kode}</td>
+                        <td>${p.tglPinjam}</td>
+                        <td>${p.nama}</td>
+                        <td>${p.isbn1}</td>
+                        <td>${p.isbn2}</td>
+                        <td>${p.tglKembali}</td>
+                        <td>Rp ${p.denda.toLocaleString()}</td>
+                    </tr>
+                `;
+            });
+        }
+        
+        // Fungsi simulasi cover
+        function simulasiCover() {
+            alert('Fitur upload cover akan segera hadir!');
+        }
+        
+        // Fungsi simbol
+        function simbol() {
+            alert('🔣 Fungsi SIMBOL');
+        }
+        
+        // Fungsi bersih (reset form)
+        function bersih() {
+            document.getElementById('kodePinjam').value = '';
+            document.getElementById('tglPinjam').value = '';
+            document.getElementById('namaAnggota').value = '';
+            document.getElementById('jumlahBuku').value = '1';
+            document.getElementById('tglKembali').value = '';
+            document.getElementById('lamaPinjam').textContent = '0 hari';
+            document.getElementById('dendaDisplay').textContent = 'Rp 0';
+            
+            document.getElementById('isbnBarcode').value = '';
+            document.getElementById('judulBuku').value = '';
+            document.getElementById('penerbit').value = '';
+            document.getElementById('tahunTerbit').value = '';
+        }
+        
+        // Fungsi hapus semua data
+        function hapusSemua() {
+            if (confirm('Yakin ingin menghapus semua data?')) {
+                dataBuku = [];
+                dataPeminjaman = [];
+                bukuDipinjam = [];
+                tampilkanBukuDipinjam();
+                tampilkanPeminjaman();
+            }
+        }
+        
+        // Fungsi keluar
+        function keluar() {
+            if (confirm('Yakin ingin keluar?')) {
+                window.close();
+                // Fallback jika window.close() tidak bekerja
+                alert('Terima kasih telah menggunakan PERPUSTAKAAN MINI ADIT!');
+            }
+        }
+        
+        // Update perhitungan saat tanggal berubah
+        document.getElementById('tglPinjam').addEventListener('change', hitungLamaDenda);
+        document.getElementById('tglKembali').addEventListener('change', hitungLamaDenda);
+        
+        function hitungLamaDenda() {
+            const tglPinjam = document.getElementById('tglPinjam').value;
+            const tglKembali = document.getElementById('tglKembali').value;
+            
+            if (tglPinjam && tglKembali) {
+                const pinjam = new Date(tglPinjam);
+                const kembali = new Date(tglKembali);
+                
+                if (kembali >= pinjam) {
+                    const lama = Math.ceil((kembali - pinjam) / (1000 * 60 * 60 * 24));
+                    document.getElementById('lamaPinjam').textContent = lama + ' hari';
+                    
+                    let denda = 0;
+                    if (lama > BATAS_HARI) {
+                        denda = (lama - BATAS_HARI) * DENDA_PER_HARI;
+                    }
+                    document.getElementById('dendaDisplay').textContent = `Rp ${denda.toLocaleString()}`;
+                }
+            }
+        }
+    </script>
+</body>
+</html>
